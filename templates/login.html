@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+
+{% block title %}تسجيل الدخول | BOOSTIFY STORE{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+```
+<div class="auth-container">
+
+    <div class="auth-header">
+
+        <span class="auth-label">
+            BOOSTIFY STORE
+        </span>
+
+        <h1>
+            تسجيل <span>الدخول</span>
+        </h1>
+
+        <p>
+            سجل دخولك للوصول إلى حسابك ومتابعة خدماتك.
+        </p>
+
+    </div>
+
+
+    {% if error %}
+
+    <div class="auth-message error">
+        {{ error }}
+    </div>
+
+    {% endif %}
+
+
+    {% if success %}
+
+    <div class="auth-message success">
+        {{ success }}
+    </div>
+
+    {% endif %}
+
+
+    <div class="auth-card">
+
+        <form
+            action="{{ url_for('login') }}"
+            method="POST"
+            class="auth-form"
+        >
+
+            <div class="form-group">
+
+                <label>
+                    البريد الإلكتروني
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="example@email.com"
+                    required
+                    autocomplete="email"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    كلمة المرور
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="اكتب كلمة المرور"
+                    required
+                    autocomplete="current-password"
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="auth-btn"
+            >
+                تسجيل الدخول
+                <span>↗</span>
+            </button>
+
+        </form>
+
+
+        <div class="auth-footer">
+
+            <span>
+                ليس لديك حساب؟
+            </span>
+
+            <a href="{{ url_for('register') }}">
+                إنشاء حساب جديد
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+</section>
+
+<style>
+
+.auth-page {
+    width: min(520px, 92%);
+    margin: 0 auto;
+    padding: 80px 0 100px;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.auth-label {
+    display: inline-block;
+    color: #ff0000;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.auth-header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(34px, 6vw, 48px);
+    font-weight: 800;
+}
+
+.auth-header h1 span {
+    color: #ff0000;
+}
+
+.auth-header p {
+    margin-top: 12px;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.auth-card {
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.015)
+        );
+    backdrop-filter: blur(15px);
+}
+
+.auth-form {
+    display: grid;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #aaa;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border-radius: 10px;
+    outline: none;
+    color: #fff;
+    background: rgba(0,0,0,.4);
+    border: 1px solid rgba(255,255,255,.10);
+    font-family: inherit;
+    font-size: 13px;
+    transition: .25s ease;
+}
+
+.form-group input:focus {
+    border-color: rgba(255,0,0,.6);
+    box-shadow: 0 0 18px rgba(255,0,0,.08);
+}
+
+.form-group input::placeholder {
+    color: #555;
+}
+
+.auth-btn {
+    margin-top: 5px;
+    width: 100%;
+    border: none;
+    padding: 15px;
+    border-radius: 11px;
+    background: #ff0000;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.auth-btn span {
+    margin-right: 8px;
+    font-size: 17px;
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(255,0,0,.35);
+}
+
+.auth-footer {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 23px;
+    color: #666;
+    font-size: 12px;
+}
+
+.auth-footer a {
+    color: #ff0000;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.auth-message {
+    margin-bottom: 18px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.auth-message.error {
+    color: #ff5555;
+    background: rgba(255,0,0,.06);
+    border: 1px solid rgba(255,0,0,.18);
+}
+
+.auth-message.success {
+    color: #fff;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.10);
+}
+
+@media (max-width: 600px) {
+
+    .auth-page {
+        padding-top: 50px;
+    }
+
+    .auth-card {
+        padding: 22px;
+    }
+
+    .auth-footer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
+
+</style>
+
+{% endblock %}

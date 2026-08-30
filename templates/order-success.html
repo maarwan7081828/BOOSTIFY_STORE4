@@ -1,0 +1,386 @@
+{% extends "base.html" %}
+
+{% block title %}تم إرسال الطلب | BOOSTIFY STORE{% endblock %}
+
+{% block content %}
+
+<section class="success-page">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <span class="success-label">
+            BOOSTIFY STORE
+        </span>
+
+        <h1>
+            تم إرسال <span>طلبك بنجاح</span>
+        </h1>
+
+        <p>
+            شكرًا لطلبك من BOOSTIFY STORE.
+            تم استلام بيانات الطلب، وسيتم مراجعتها والتواصل معك لإتمام الطلب.
+        </p>
+
+
+        <div class="order-summary">
+
+            <div class="summary-row">
+                <span>الخدمة</span>
+                <strong>{{ service_name }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>السعر</span>
+                <strong>{{ price }} جنيه</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>طريقة الدفع</span>
+                <strong>{{ payment_method }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="success-note">
+
+            <strong>مهم</strong>
+
+            <p>
+                احتفظ ببيانات التحويل وإثبات الدفع،
+                وسيتم التواصل معك بعد مراجعة الطلب.
+            </p>
+
+        </div>
+
+
+        <div class="success-actions">
+
+            <a href="{{ url_for('subscriptions') }}">
+                العودة للاشتراكات
+            </a>
+
+            <a href="{{ url_for('index') }}">
+                الصفحة الرئيسية
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<style>
+
+.success-page {
+
+    min-height: 75vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 70px 20px;
+
+}
+
+
+.success-card {
+
+    width: min(620px, 100%);
+
+    padding: 45px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.015)
+        );
+
+    border: 1px solid
+        rgba(255,255,255,.10);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.45);
+
+}
+
+
+.success-icon {
+
+    width: 75px;
+
+    height: 75px;
+
+    margin: 0 auto 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(0,255,100,.08);
+
+    border: 1px solid rgba(0,255,100,.35);
+
+    color: #00ff66;
+
+    font-size: 40px;
+
+    font-weight: 900;
+
+    box-shadow:
+        0 0 30px rgba(0,255,100,.15);
+
+}
+
+
+.success-label {
+
+    display: block;
+
+    color: #ff0000;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.success-card h1 {
+
+    margin: 0;
+
+    color: #fff;
+
+    font-size: clamp(28px, 5vw, 42px);
+
+    font-weight: 800;
+
+}
+
+
+.success-card h1 span {
+
+    color: #ff0000;
+
+}
+
+
+.success-card > p {
+
+    margin: 18px auto 30px;
+
+    max-width: 500px;
+
+    color: #999;
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+}
+
+
+.order-summary {
+
+    padding: 20px;
+
+    margin-bottom: 20px;
+
+    background: rgba(0,0,0,.25);
+
+    border: 1px solid
+        rgba(255,255,255,.08);
+
+    border-radius: 15px;
+
+}
+
+
+.summary-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid
+        rgba(255,255,255,.06);
+
+}
+
+
+.summary-row:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.summary-row span {
+
+    color: #777;
+
+    font-size: 13px;
+
+}
+
+
+.summary-row strong {
+
+    color: #fff;
+
+    font-size: 14px;
+
+    font-weight: 900;
+
+}
+
+
+.success-note {
+
+    padding: 16px;
+
+    margin-bottom: 25px;
+
+    background: rgba(255,0,0,.05);
+
+    border: 1px solid
+        rgba(255,0,0,.15);
+
+    border-radius: 12px;
+
+}
+
+
+.success-note strong {
+
+    color: #ff0000;
+
+    font-size: 13px;
+
+}
+
+
+.success-note p {
+
+    margin: 7px 0 0;
+
+    color: #999;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+.success-actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.success-actions a {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 11px 20px;
+
+    border-radius: 10px;
+
+    background: #ff0000;
+
+    color: #fff;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    transition: .25s ease;
+
+}
+
+
+.success-actions a:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 20px rgba(255,0,0,.35);
+
+}
+
+
+.success-actions a:last-child {
+
+    background: rgba(255,255,255,.06);
+
+    border: 1px solid
+        rgba(255,255,255,.10);
+
+}
+
+
+@media (max-width: 500px) {
+
+    .success-card {
+
+        padding: 30px 20px;
+
+    }
+
+    .summary-row {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 5px;
+
+    }
+
+}
+
+</style>
+
+{% endblock %}

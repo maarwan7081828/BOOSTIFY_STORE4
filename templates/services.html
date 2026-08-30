@@ -1,0 +1,525 @@
+{% extends "base.html" %}
+
+{% block title %}الخدمات | BOOSTIFY STORE{% endblock %}
+
+{% block content %}
+
+<section class="services-page">
+
+    <div class="services-header">
+
+        <span class="section-label">BOOSTIFY DIGITAL SERVICES</span>
+
+        <h1>
+            خدماتنا
+            <span>الرقمية</span>
+        </h1>
+
+        <p>
+            اختر الخدمة المناسبة لك،<br>
+            واستكشف الباقات والأسعار والتفاصيل.
+        </p>
+
+    </div>
+
+
+    <div class="services-grid">
+
+        <!-- 01 -->
+        <a href="{{ url_for('subscriptions') }}"
+   class="service-card">
+
+            <div class="card-number">01</div>
+
+            <div class="card-content">
+
+                <h2>الاشتراكات الرقمية</h2>
+
+                <span class="english-title">
+                    Digital Subscriptions
+                </span>
+
+                <p>
+                    اشتراكات لأهم الأدوات والمنصات الرقمية.
+                    Google AI Pro، ChatGPT، Canva Pro،
+                    CapCut Pro، Zoom والمزيد.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 350 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 02 -->
+        <a href="{{ url_for('service', service_name='social-media') }}"
+           class="service-card">
+
+            <div class="card-number">02</div>
+
+            <div class="card-content">
+
+                <h2>خدمات السوشيال ميديا</h2>
+
+                <span class="english-title">
+                    Social Media
+                </span>
+
+                <p>
+                    زيادة المتابعين والتفاعل والمشاهدات
+                    لمختلف منصات التواصل الاجتماعي.
+                </p>
+
+                <div class="card-bottom">
+                    <span>عروض تبدأ من 10 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 03 -->
+        <a href="{{ url_for('service', service_name='logo-design') }}"
+           class="service-card">
+
+            <div class="card-number">03</div>
+
+            <div class="card-content">
+
+                <h2>تصميم اللوجوهات</h2>
+
+                <span class="english-title">
+                    Logo Design
+                </span>
+
+                <p>
+                    تصميم لوجو احترافي يعبر عن علامتك التجارية
+                    ويمنحها هوية مميزة.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 500 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 04 -->
+        <a href="{{ url_for('service', service_name='brand-identity') }}"
+           class="service-card">
+
+            <div class="card-number">04</div>
+
+            <div class="card-content">
+
+                <h2>الهوية البصرية</h2>
+
+                <span class="english-title">
+                    Brand Identity
+                </span>
+
+                <p>
+                    هوية بصرية متكاملة لعلامتك التجارية
+                    من اللوجو وحتى جميع عناصر البراند.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 2,500 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 05 -->
+        <a href="{{ url_for('service', service_name='social-media-designs') }}"
+           class="service-card">
+
+            <div class="card-number">05</div>
+
+            <div class="card-content">
+
+                <h2>تصميمات السوشيال ميديا</h2>
+
+                <span class="english-title">
+                    Social Media Designs
+                </span>
+
+                <p>
+                    تصميم Posts وباقات شهرية احترافية
+                    حسب احتياجات نشاطك.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 799 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 06 -->
+        <a href="{{ url_for('service', service_name='business-cards') }}"
+           class="service-card">
+
+            <div class="card-number">06</div>
+
+            <div class="card-content">
+
+                <h2>كروت البيزنس</h2>
+
+                <span class="english-title">
+                    Business Cards
+                </span>
+
+                <p>
+                    تصميم كروت شخصية وتجارية
+                    بشكل احترافي ومميز.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 399 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 07 -->
+        <a href="{{ url_for('service', service_name='flyers') }}"
+           class="service-card">
+
+            <div class="card-number">07</div>
+
+            <div class="card-content">
+
+                <h2>Flyers</h2>
+
+                <span class="english-title">
+                    Flyer Design
+                </span>
+
+                <p>
+                    تصميم Flyers إعلانية احترافية
+                    للحملات والأنشطة التجارية.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 599 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 08 -->
+        <a href="{{ url_for('service', service_name='posters') }}"
+           class="service-card">
+
+            <div class="card-number">08</div>
+
+            <div class="card-content">
+
+                <h2>البوسترات</h2>
+
+                <span class="english-title">
+                    Posters
+                </span>
+
+                <p>
+                    تصميم Posters للحملات
+                    والإعلانات والعروض.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 400 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 09 -->
+        <a href="{{ url_for('service', service_name='banners') }}"
+           class="service-card">
+
+            <div class="card-number">09</div>
+
+            <div class="card-content">
+
+                <h2>البانرات</h2>
+
+                <span class="english-title">
+                    Banners
+                </span>
+
+                <p>
+                    تصميم Banners للمواقع
+                    والإعلانات والسوشيال ميديا.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 600 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 10 -->
+        <a href="{{ url_for('service', service_name='packaging') }}"
+           class="service-card">
+
+            <div class="card-number">10</div>
+
+            <div class="card-content">
+
+                <h2>تصميم التغليف</h2>
+
+                <span class="english-title">
+                    Packaging Design
+                </span>
+
+                <p>
+                    تصميم عبوات وتغليف احترافي
+                    للمنتجات والعلامات التجارية.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 1,000 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 11 -->
+        <a href="{{ url_for('service', service_name='menu-design') }}"
+           class="service-card">
+
+            <div class="card-number">11</div>
+
+            <div class="card-content">
+
+                <h2>تصميم المنيو</h2>
+
+                <span class="english-title">
+                    Menu Design
+                </span>
+
+                <p>
+                    تصميم Menus احترافية
+                    للمطاعم والكافيهات.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 500 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 12 -->
+        <a href="{{ url_for('service', service_name='presentation') }}"
+           class="service-card">
+
+            <div class="card-number">12</div>
+
+            <div class="card-content">
+
+                <h2>العروض التقديمية</h2>
+
+                <span class="english-title">
+                    Presentation Design
+                </span>
+
+                <p>
+                    تصميم عروض تقديمية احترافية
+                    للشركات والأعمال.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 500 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 13 -->
+        <a href="{{ url_for('service', service_name='brochure') }}"
+           class="service-card">
+
+            <div class="card-number">13</div>
+
+            <div class="card-content">
+
+                <h2>البروشورات</h2>
+
+                <span class="english-title">
+                    Brochure Design
+                </span>
+
+                <p>
+                    تصميم Brochure احترافي
+                    لعرض خدماتك ومنتجاتك.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 600 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 14 -->
+        <a href="{{ url_for('service', service_name='website-design') }}"
+           class="service-card">
+
+            <div class="card-number">14</div>
+
+            <div class="card-content">
+
+                <h2>تصميم المواقع</h2>
+
+                <span class="english-title">
+                    Website Design
+                </span>
+
+                <p>
+                    تصميم مواقع احترافية ومتجاوبة
+                    لجميع أنواع الأنشطة.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 5,450 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 15 -->
+        <a href="{{ url_for('service', service_name='landing-page') }}"
+           class="service-card">
+
+            <div class="card-number">15</div>
+
+            <div class="card-content">
+
+                <h2>صفحات الهبوط</h2>
+
+                <span class="english-title">
+                    Landing Page Design
+                </span>
+
+                <p>
+                    صفحات هبوط مخصصة للتحويلات
+                    والإعلانات والـ Leads.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 1,299 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 16 -->
+        <a href="{{ url_for('service', service_name='content-creation') }}"
+           class="service-card">
+
+            <div class="card-number">16</div>
+
+            <div class="card-content">
+
+                <h2>صناعة المحتوى</h2>
+
+                <span class="english-title">
+                    Content Creation
+                </span>
+
+                <p>
+                    Posts، Captions، Content Calendar،
+                    Scripts وأفكار Reels.
+                </p>
+
+                <div class="card-bottom">
+                    <span>تبدأ من 299 ج</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- 17 -->
+        <a href="{{ url_for('service', service_name='paid-ads') }}"
+           class="service-card">
+
+            <div class="card-number">17</div>
+
+            <div class="card-content">
+
+                <h2>الإعلانات الممولة</h2>
+
+                <span class="english-title">
+                    Paid Advertising
+                </span>
+
+                <p>
+                    إعداد الجمهور والحملة والـCreative
+                    والمتابعة وتحسين النتائج والتقارير.
+                </p>
+
+                <div class="card-bottom">
+                    <span>حسب حجم الحملة</span>
+                    <span class="arrow">↗</span>
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

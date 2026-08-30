@@ -1,0 +1,811 @@
+{% extends "base.html" %}
+
+{% block title %}الاشتراكات الرقمية | BOOSTIFY STORE{% endblock %}
+
+{% block content %}
+
+<section class="subscriptions-page">
+
+    <div class="subscriptions-header">
+
+        <span class="section-label">
+            BOOSTIFY DIGITAL SUBSCRIPTIONS
+        </span>
+
+        <h1>
+            الاشتراكات
+            <span>الرقمية</span>
+        </h1>
+
+        <p>
+            اختر البرنامج المناسب لك واستمتع بأفضل
+            الاشتراكات الرقمية بأسعار مميزة.
+        </p>
+
+    </div>
+
+
+    <div class="subscriptions-grid">
+
+
+        <!-- =====================================================
+             GOOGLE AI PRO
+        ====================================================== -->
+
+        <div class="subscription-card">
+
+            <div class="subscription-logo">
+
+                <img
+                    src="{{ url_for('static', filename='images/gemini.png') }}"
+                    alt="Google AI Pro"
+                >
+
+            </div>
+
+            <div class="subscription-content">
+
+                <span class="subscription-number">
+                    01
+                </span>
+
+                <h2>
+                    Google AI Pro
+                </h2>
+
+                <span class="subscription-name">
+                    Google AI Pro
+                </span>
+
+                <p>
+                    اشتراك Google AI Pro لمدة 18 شهر
+                    مع أدوات الذكاء الاصطناعي المتقدمة.
+                </p>
+
+                <div class="subscription-bottom">
+
+                    <strong>
+                        750 جنيه
+                    </strong>
+
+                    <a
+                        href="{{ url_for('checkout', product='Google AI Pro - 18 شهر', price='750') }}"
+                        class="subscription-btn"
+                    >
+                        اطلب الآن
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             CHATGPT
+        ====================================================== -->
+
+        <div class="subscription-card">
+
+            <div class="subscription-logo">
+
+                <img
+                    src="{{ url_for('static', filename='images/chatgpt.png') }}"
+                    alt="ChatGPT Plus"
+                >
+
+            </div>
+
+            <div class="subscription-content">
+
+                <span class="subscription-number">
+                    02
+                </span>
+
+                <h2>
+                    ChatGPT
+                </h2>
+
+                <span class="subscription-name">
+                    ChatGPT Plus
+                </span>
+
+                <p>
+                    اشتراك ChatGPT الشهري للاستفادة
+                    من أدوات الذكاء الاصطناعي المتقدمة.
+                </p>
+
+                <div class="subscription-bottom">
+
+                    <strong>
+                        795 جنيه
+                    </strong>
+
+                    <a
+                        href="{{ url_for('checkout', product='ChatGPT Plus - شهري', price='795') }}"
+                        class="subscription-btn"
+                    >
+                        اطلب الآن
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             CANVA
+        ====================================================== -->
+
+        <div class="subscription-card">
+
+            <div class="subscription-logo">
+
+                <img
+                    src="{{ url_for('static', filename='images/canva.png') }}"
+                    alt="Canva Pro"
+                >
+
+            </div>
+
+            <div class="subscription-content">
+
+                <span class="subscription-number">
+                    03
+                </span>
+
+                <h2>
+                    Canva Pro
+                </h2>
+
+                <span class="subscription-name">
+                    Canva Pro
+                </span>
+
+                <p>
+                    اشتراك Canva Pro لمدة 3 سنوات
+                    لإنشاء التصميمات والمحتوى باحترافية.
+                </p>
+
+                <div class="subscription-bottom">
+
+                    <strong>
+                        350 جنيه
+                    </strong>
+
+                    <a
+                        href="{{ url_for('checkout', product='Canva Pro - 3 سنوات', price='350') }}"
+                        class="subscription-btn"
+                    >
+                        اطلب الآن
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             CAPCUT
+        ====================================================== -->
+
+        <div class="subscription-card">
+
+            <div class="subscription-logo">
+
+                <img
+                    src="{{ url_for('static', filename='images/capcut.png') }}"
+                    alt="CapCut Pro"
+                >
+
+            </div>
+
+            <div class="subscription-content">
+
+                <span class="subscription-number">
+                    04
+                </span>
+
+                <h2>
+                    CapCut Pro
+                </h2>
+
+                <span class="subscription-name">
+                    1300 Credits
+                </span>
+
+                <p>
+                    اشتراك CapCut Pro الشهري
+                    مع 1300 Credits لأعمال المونتاج.
+                </p>
+
+                <div class="subscription-bottom">
+
+                    <strong>
+                        380 جنيه
+                    </strong>
+
+                    <a
+                        href="{{ url_for('checkout', product='CapCut Pro - 1300 Credits شهري', price='380') }}"
+                        class="subscription-btn"
+                    >
+                        اطلب الآن
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             ZOOM
+        ====================================================== -->
+
+        <div class="subscription-card">
+
+            <div class="subscription-logo">
+
+                <img
+                    src="{{ url_for('static', filename='images/zoom.png') }}"
+                    alt="Zoom Pro"
+                >
+
+            </div>
+
+            <div class="subscription-content">
+
+                <span class="subscription-number">
+                    05
+                </span>
+
+                <h2>
+                    Zoom Pro
+                </h2>
+
+                <span class="subscription-name">
+                    Zoom Pro
+                </span>
+
+                <p>
+                    اشتراك Zoom Pro الشهري
+                    للاجتماعات والمكالمات الاحترافية.
+                </p>
+
+                <div class="subscription-bottom">
+
+                    <strong>
+                        590 جنيه
+                    </strong>
+
+                    <a
+                        href="{{ url_for('checkout', product='Zoom Pro - شهري', price='590') }}"
+                        class="subscription-btn"
+                    >
+                        اطلب الآن
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             MICROSOFT 365
+        ====================================================== -->
+
+        <div class="subscription-card">
+
+            <div class="subscription-logo">
+
+                <img
+                    src="{{ url_for('static', filename='images/microsoft.png') }}"
+                    alt="Microsoft 365"
+                >
+
+            </div>
+
+            <div class="subscription-content">
+
+                <span class="subscription-number">
+                    06
+                </span>
+
+                <h2>
+                    Microsoft 365
+                </h2>
+
+                <span class="subscription-name">
+                    Microsoft
+                </span>
+
+                <p>
+                    اشتراك Microsoft لمدة سنة
+                    لاستخدام برامج وخدمات Microsoft.
+                </p>
+
+                <div class="subscription-bottom">
+
+                    <strong>
+                        999 جنيه
+                    </strong>
+
+                    <a
+                        href="{{ url_for('checkout', product='Microsoft 365 - سنة', price='999') }}"
+                        class="subscription-btn"
+                    >
+                        اطلب الآن
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<style>
+
+/* =========================================================
+   SUBSCRIPTIONS PAGE
+========================================================= */
+
+.subscriptions-page {
+
+    width: min(1200px, 92%);
+
+    margin: 0 auto;
+
+    padding: 80px 0 100px;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.subscriptions-header {
+
+    text-align: center;
+
+    margin-bottom: 55px;
+}
+
+
+.subscriptions-header .section-label {
+
+    display: inline-block;
+
+    color: #ff0000;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 14px;
+}
+
+
+.subscriptions-header h1 {
+
+    margin: 0;
+
+    color: #fff;
+
+    font-size: clamp(38px, 5vw, 62px);
+
+    font-weight: 600;
+}
+
+
+.subscriptions-header h1 span {
+
+    color: #ff0000;
+}
+
+
+.subscriptions-header p {
+
+    color: #8f8f8f;
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    margin-top: 15px;
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.subscriptions-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.subscription-card {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 24px;
+
+    min-height: 250px;
+
+    padding: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.018)
+        );
+
+    border: 1px solid
+        rgba(255,255,255,.10);
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+
+.subscription-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+
+    height: 180px;
+
+    top: -90px;
+
+    left: -90px;
+
+    background:
+        rgba(255,0,0,.13);
+
+    filter: blur(70px);
+
+    pointer-events: none;
+}
+
+
+.subscription-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color:
+        rgba(255,0,0,.45);
+
+    box-shadow:
+
+        0 15px 45px
+        rgba(0,0,0,.4),
+
+        0 0 30px
+        rgba(255,0,0,.08);
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.subscription-logo {
+
+    width: 105px;
+
+    height: 105px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 0;
+
+    overflow: visible;
+}
+
+
+.subscription-logo img {
+
+    width: 82px;
+
+    height: 82px;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    display: block;
+
+    background: transparent;
+
+    border: none;
+
+    filter:
+        drop-shadow(
+            0 0 12px
+            rgba(255,255,255,.08)
+        );
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.subscription-content {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.subscription-number {
+
+    display: block;
+
+    color: #ff0000;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 7px;
+}
+
+
+.subscription-content h2 {
+
+    margin: 0;
+
+    color: #fff;
+
+    font-size: 23px;
+
+    font-weight: 700;
+}
+
+
+.subscription-name {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: #777;
+
+    font-size: 12px;
+
+    letter-spacing: .5px;
+}
+
+
+.subscription-content p {
+
+    margin: 13px 0 18px;
+
+    color: #9a9a9a;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   PRICE + BUTTON
+========================================================= */
+
+.subscription-bottom {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+
+.subscription-bottom strong {
+
+    color: #ffffff !important;
+
+    font-size: 19px !important;
+
+    font-weight: 900 !important;
+
+    font-family: Arial, sans-serif;
+
+    letter-spacing: .2px;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 8px
+        rgba(255,255,255,.08);
+}
+
+
+/* =========================================================
+   ORDER BUTTON
+========================================================= */
+
+.subscription-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 10px 16px;
+
+    border-radius: 10px;
+
+    background: #ff0000;
+
+    color: #fff;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+
+.subscription-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 18px
+        rgba(255,0,0,.45);
+}
+
+
+.subscription-btn span {
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .subscriptions-page {
+
+        padding-top: 50px;
+    }
+
+    .subscriptions-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .subscription-card {
+
+        padding: 22px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .subscription-card {
+
+        gap: 16px;
+
+        padding: 18px;
+    }
+
+    .subscription-logo {
+
+        width: 78px;
+
+        height: 78px;
+    }
+
+    .subscription-logo img {
+
+        width: 58px;
+
+        height: 58px;
+    }
+
+    .subscription-content h2 {
+
+        font-size: 18px;
+    }
+
+    .subscription-content p {
+
+        font-size: 12px;
+    }
+
+    .subscription-bottom {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .subscription-bottom strong {
+
+        font-size: 18px !important;
+    }
+
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,1149 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if service_data %}
+{{ service_data.title }} | BOOSTIFY STORE
+{% else %}
+الخدمة | BOOSTIFY STORE
+{% endif %}
+{% endblock %}
+
+
+{% block content %}
+
+<section class="single-service-page">
+
+    <div class="single-service-container">
+
+        <a
+            href="{{ url_for('services') }}"
+            class="back-services"
+        >
+            ← العودة للخدمات
+        </a>
+
+
+        {% if service_name == "subscriptions" %}
+
+        <div class="single-service-label">
+            BOOSTIFY DIGITAL SUBSCRIPTIONS
+        </div>
+
+        <h1>
+            الاشتراكات الرقمية
+        </h1>
+
+        <span class="single-service-english">
+            Digital Subscriptions
+        </span>
+
+        <p>
+            اختر الاشتراك المناسب لك واستمتع بأفضل الأدوات
+            والمنصات الرقمية بأسعار مميزة.
+        </p>
+
+
+        <div class="subscriptions-grid">
+
+            {% set subscriptions = [
+
+                {
+                    "name": "Google AI Pro",
+                    "duration": "18 شهر",
+                    "price": 750,
+                    "image": "gemini.png",
+                    "description": "اشتراك Google AI Pro لمدة 18 شهر للاستفادة من أدوات الذكاء الاصطناعي المتقدمة."
+                },
+
+                {
+                    "name": "ChatGPT",
+                    "duration": "شهري",
+                    "price": 795,
+                    "image": "chatgpt.png",
+                    "description": "اشتراك ChatGPT الشهري للوصول إلى مزايا وأدوات الذكاء الاصطناعي المتقدمة."
+                },
+
+                {
+                    "name": "Canva Pro",
+                    "duration": "3 سنوات",
+                    "price": 350,
+                    "image": "canva.png",
+                    "description": "اشتراك Canva Pro لمدة 3 سنوات للتصميم وإنشاء المحتوى باحترافية."
+                },
+
+                {
+                    "name": "CapCut Pro",
+                    "duration": "1300 Credits شهري",
+                    "price": 380,
+                    "image": "capcut.png",
+                    "description": "اشتراك CapCut Pro الشهري مع 1300 Credits لإنشاء وتحرير الفيديوهات."
+                },
+
+                {
+                    "name": "Zoom Pro",
+                    "duration": "شهري",
+                    "price": 590,
+                    "image": "zoom.png",
+                    "description": "اشتراك Zoom Pro الشهري للاجتماعات والمكالمات الاحترافية."
+                },
+
+                {
+                    "name": "Microsoft",
+                    "duration": "سنوي",
+                    "price": 999,
+                    "image": "microsoft.png",
+                    "description": "اشتراك Microsoft لمدة سنة للعمل والدراسة والإنتاجية."
+                }
+
+            ] %}
+
+
+            {% for item in subscriptions %}
+
+            <div class="subscription-card">
+
+                <div class="subscription-logo">
+
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='images/' + item.image
+                        ) }}"
+                        alt="{{ item.name }}"
+                    >
+
+                </div>
+
+
+                <div class="subscription-info">
+
+                    <h2>
+                        {{ item.name }}
+                    </h2>
+
+                    <span class="subscription-name">
+                        {{ item.duration }}
+                    </span>
+
+                    <p>
+                        {{ item.description }}
+                    </p>
+
+                </div>
+
+
+                <div class="subscription-bottom">
+
+                    <div class="subscription-price">
+
+                        <span>
+                            {{ item.duration }}
+                        </span>
+
+                        <strong>
+                            {{ item.price }} ج
+                        </strong>
+
+                    </div>
+
+
+                    <a
+                        href="{{ url_for(
+                            'checkout',
+                            product=item.name,
+                            price=item.price
+                        ) }}"
+                        class="subscription-order"
+                    >
+
+                        اطلب الآن
+
+                        <span>
+                            ↗
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% elif service_data %}
+
+        <!-- =================================================
+             SERVICE HEADER
+        ================================================== -->
+
+        <div class="single-service-label">
+            BOOSTIFY DIGITAL SERVICES
+        </div>
+
+
+        <h1>
+            {{ service_data.title }}
+        </h1>
+
+
+        <span class="single-service-english">
+            {{ service_data.english }}
+        </span>
+
+
+        <p>
+            {{ service_data.description }}
+        </p>
+
+
+        <!-- =================================================
+             SERVICE PACKAGES
+        ================================================== -->
+
+        <div class="service-packages-grid">
+
+            {% for package in service_data.packages %}
+
+            <div class="service-package-card">
+
+                <div class="package-number">
+
+                    {% if loop.index < 10 %}
+                        0{{ loop.index }}
+                    {% else %}
+                        {{ loop.index }}
+                    {% endif %}
+
+                </div>
+
+
+                <div class="package-content">
+
+                    <span class="package-label">
+                        BOOSTIFY PACKAGE
+                    </span>
+
+
+                    <h2>
+                        {{ package.name }}
+                    </h2>
+
+
+                    <p>
+                        {{ package.description }}
+                    </p>
+
+
+                    <div class="package-bottom">
+
+                        <div class="package-price">
+
+                            {% if package.price is not none %}
+
+                            <span>
+                                السعر
+                            </span>
+
+                            <strong>
+                                {{ "{:,}".format(package.price) }} ج
+                            </strong>
+
+                            {% else %}
+
+                            <span>
+                                السعر
+                            </span>
+
+                            <strong class="price-custom">
+                                حسب الطلب
+                            </strong>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        {% if package.price is not none %}
+
+                        <a
+                            href="{{ url_for(
+                                'checkout',
+                                product=service_data.title ~ ' - ' ~ package.name,
+                                price=package.price
+                            ) }}"
+                            class="package-order"
+                        >
+
+                            اطلب الآن
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                        {% else %}
+
+                        <a
+                            href="{{ url_for(
+                                'checkout',
+                                product=service_data.title ~ ' - ' ~ package.name,
+                                price='يحدد بعد مراجعة الطلب'
+                            ) }}"
+                            class="package-order"
+                        >
+
+                            اطلب الآن
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- =================================================
+             PAYMENT INFORMATION
+        ================================================== -->
+
+        <div class="service-payment-info">
+
+            <div class="payment-info-title">
+
+                <span>
+                    PAYMENT
+                </span>
+
+                <h2>
+                    طرق الدفع
+                </h2>
+
+            </div>
+
+
+            <div class="payment-info-grid">
+
+                <div>
+
+                    <strong>
+                        InstaPay
+                    </strong>
+
+                    <span>
+                        01123308826
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Etisalat Cash
+                    </strong>
+
+                    <span>
+                        01123308826
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <p>
+                بعد التحويل، احتفظ بصورة Screenshot للتحويل
+                لإرسالها لنا ومراجعة الدفع وبدء تنفيذ الطلب.
+            </p>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="single-service-label">
+            BOOSTIFY DIGITAL SERVICES
+        </div>
+
+        <h1>
+            الخدمة
+        </h1>
+
+        <span class="single-service-english">
+            BOOSTIFY SERVICE
+        </span>
+
+        <p>
+            تفاصيل الخدمة ستكون متاحة قريباً.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<style>
+
+/* =========================================================
+   SINGLE SERVICE PAGE
+========================================================= */
+
+.single-service-page {
+
+    width: min(1100px, 92%);
+
+    margin: 0 auto;
+
+    padding: 70px 0 100px;
+
+}
+
+
+.single-service-container {
+
+    width: 100%;
+
+}
+
+
+.back-services {
+
+    display: inline-block;
+
+    margin-bottom: 35px;
+
+    color: #777;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    transition: .25s ease;
+
+}
+
+
+.back-services:hover {
+
+    color: #ff0000;
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.single-service-label {
+
+    color: #ff0000;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.single-service-container > h1 {
+
+    margin: 0;
+
+    color: #fff;
+
+    font-size: clamp(35px, 5vw, 58px);
+
+    font-weight: 800;
+
+}
+
+
+.single-service-english {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: #555;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+}
+
+
+.single-service-container > p {
+
+    max-width: 700px;
+
+    margin: 17px 0 45px;
+
+    color: #888;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+
+}
+
+
+/* =========================================================
+   PACKAGES GRID
+========================================================= */
+
+.service-packages-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+}
+
+
+/* =========================================================
+   PACKAGE CARD
+========================================================= */
+
+.service-package-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 25px;
+
+    min-height: 230px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.012)
+        );
+
+    border: 1px solid
+        rgba(255,255,255,.09);
+
+    border-radius: 19px;
+
+    backdrop-filter: blur(14px);
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+
+}
+
+
+.service-package-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 140px;
+
+    height: 140px;
+
+    top: -70px;
+
+    left: -70px;
+
+    background: #ff0000;
+
+    opacity: .025;
+
+    filter: blur(35px);
+
+    border-radius: 50%;
+
+}
+
+
+.service-package-card:hover {
+
+    transform: translateY(-5px);
+
+    border-color:
+        rgba(255,0,0,.30);
+
+    box-shadow:
+        0 15px 45px
+        rgba(0,0,0,.35);
+
+}
+
+
+.package-number {
+
+    color: #ff0000;
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.package-label {
+
+    color: #555;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+
+.package-content h2 {
+
+    margin: 8px 0 10px;
+
+    color: #fff;
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+}
+
+
+.package-content p {
+
+    margin: 0;
+
+    min-height: 45px;
+
+    color: #777;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   PACKAGE BOTTOM
+========================================================= */
+
+.package-bottom {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 25px;
+
+}
+
+
+.package-price {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+}
+
+
+.package-price span {
+
+    color: #666;
+
+    font-size: 10px;
+
+}
+
+
+.package-price strong {
+
+    color: #fff;
+
+    font-size: 22px;
+
+    font-weight: 900;
+
+}
+
+
+.package-price .price-custom {
+
+    color: #ff0000;
+
+    font-size: 15px;
+
+}
+
+
+.package-order {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 11px 17px;
+
+    color: #fff;
+
+    background: #ff0000;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    transition: .25s ease;
+
+}
+
+
+.package-order span {
+
+    font-size: 15px;
+
+}
+
+
+.package-order:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 25px
+        rgba(255,0,0,.3);
+
+}
+
+
+/* =========================================================
+   SUBSCRIPTIONS
+========================================================= */
+
+.subscriptions-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+}
+
+
+.subscription-card {
+
+    padding: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.012)
+        );
+
+    border: 1px solid
+        rgba(255,255,255,.09);
+
+    border-radius: 18px;
+
+    transition: .3s ease;
+
+}
+
+
+.subscription-card:hover {
+
+    transform: translateY(-4px);
+
+    border-color:
+        rgba(255,0,0,.3);
+
+}
+
+
+.subscription-logo {
+
+    width: 58px;
+
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 17px;
+
+}
+
+
+.subscription-logo img {
+
+    max-width: 52px;
+
+    max-height: 52px;
+
+    object-fit: contain;
+
+}
+
+
+.subscription-info h2 {
+
+    margin: 0;
+
+    color: #fff;
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+}
+
+
+.subscription-name {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: #555;
+
+    font-size: 10px;
+
+}
+
+
+.subscription-info p {
+
+    margin: 12px 0 0;
+
+    color: #777;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+.subscription-bottom {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 22px;
+
+}
+
+
+.subscription-price {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+}
+
+
+.subscription-price span {
+
+    color: #666;
+
+    font-size: 10px;
+
+}
+
+
+.subscription-price strong {
+
+    color: #fff;
+
+    font-size: 21px;
+
+    font-weight: 900;
+
+}
+
+
+.subscription-order {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 11px 17px;
+
+    background: #ff0000;
+
+    color: #fff;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    transition: .25s ease;
+
+}
+
+
+.subscription-order:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 25px
+        rgba(255,0,0,.3);
+
+}
+
+
+/* =========================================================
+   PAYMENT INFO
+========================================================= */
+
+.service-payment-info {
+
+    margin-top: 30px;
+
+    padding: 25px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    border: 1px solid
+        rgba(255,255,255,.08);
+
+    border-radius: 17px;
+
+}
+
+
+.payment-info-title span {
+
+    color: #ff0000;
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+}
+
+
+.payment-info-title h2 {
+
+    margin: 5px 0 20px;
+
+    color: #fff;
+
+    font-size: 18px;
+
+}
+
+
+.payment-info-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+}
+
+
+.payment-info-grid > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    padding: 15px;
+
+    background:
+        rgba(0,0,0,.25);
+
+    border-radius: 11px;
+
+    border: 1px solid
+        rgba(255,255,255,.06);
+
+}
+
+
+.payment-info-grid strong {
+
+    color: #fff;
+
+    font-size: 13px;
+
+}
+
+
+.payment-info-grid span {
+
+    color: #ff0000;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+}
+
+
+.service-payment-info > p {
+
+    margin: 17px 0 0;
+
+    color: #777;
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 750px) {
+
+    .single-service-page {
+
+        padding-top: 45px;
+
+    }
+
+
+    .service-packages-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .subscriptions-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .payment-info-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .package-bottom {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+
+    .package-order {
+
+        width: 100%;
+
+        justify-content: center;
+
+        box-sizing: border-box;
+
+    }
+
+
+    .subscription-bottom {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+
+    .subscription-order {
+
+        width: 100%;
+
+        justify-content: center;
+
+        box-sizing: border-box;
+
+    }
+
+}
+
+</style>
+
+{% endblock %}

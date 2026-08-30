@@ -1,0 +1,1384 @@
+{% extends "base.html" %}
+
+{% block title %}إتمام الطلب | BOOSTIFY STORE{% endblock %}
+
+{% block content %}
+
+<section class="checkout-page">
+
+    <div class="checkout-container">
+
+
+        <!-- =====================================================
+             HEADER
+        ====================================================== -->
+
+        <div class="checkout-header">
+
+            <span class="checkout-label">
+                BOOSTIFY STORE
+            </span>
+
+            <h1>
+                إتمام
+                <span>الطلب</span>
+            </h1>
+
+            <p>
+                راجع بيانات طلبك واختر طريقة الدفع المناسبة لك.
+            </p>
+
+        </div>
+
+
+        <!-- =====================================================
+             ORDER SUMMARY
+        ====================================================== -->
+
+        <div class="order-summary">
+
+            <div class="summary-top">
+
+                <span class="summary-label">
+                    المنتج المختار
+                </span>
+
+                <span class="summary-number">
+                    ORDER
+                </span>
+
+            </div>
+
+
+            <div class="product-info">
+
+                <div>
+
+                    <h2>
+                        {{ product }}
+                    </h2>
+
+                    <p>
+                        BOOSTIFY DIGITAL SERVICE
+                    </p>
+
+                </div>
+
+                <strong>
+                    {{ price }} جنيه
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             PAYMENT METHODS
+        ====================================================== -->
+
+        <div class="payment-section">
+
+            <div class="section-title">
+
+                <span>
+                    01
+                </span>
+
+                <div>
+
+                    <h2>
+                        اختر طريقة الدفع
+                    </h2>
+
+                    <p>
+                        اختر الطريقة التي ستقوم بالتحويل من خلالها.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="payment-methods">
+
+
+                <!-- INSTAPAY -->
+
+                <label class="payment-card">
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="InstaPay"
+                        form="checkout-form"
+                        required
+                    >
+
+                    <div class="payment-card-inner">
+
+                        <div class="payment-logo">
+
+                            <img
+                                src="{{ url_for('static', filename='images/instapay.png') }}"
+                                alt="InstaPay"
+                            >
+
+                        </div>
+
+                        <div class="payment-info">
+
+                            <h3>
+                                InstaPay
+                            </h3>
+
+                            <p>
+                                التحويل عبر InstaPay
+                            </p>
+
+                        </div>
+
+                        <div class="radio-circle"></div>
+
+                    </div>
+
+                </label>
+
+
+                <!-- ETISALAT CASH -->
+
+                <label class="payment-card">
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="Etisalat Cash"
+                        form="checkout-form"
+                        required
+                    >
+
+                    <div class="payment-card-inner">
+
+                        <div class="payment-logo">
+
+                            <img
+                                src="{{ url_for('static', filename='images/etisalat-cash.png') }}"
+                                alt="Etisalat Cash"
+                            >
+
+                        </div>
+
+                        <div class="payment-info">
+
+                            <h3>
+                                Etisalat Cash
+                            </h3>
+
+                            <p>
+                                التحويل عبر محفظة اتصالات كاش
+                            </p>
+
+                        </div>
+
+                        <div class="radio-circle"></div>
+
+                    </div>
+
+                </label>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             PAYMENT DETAILS
+        ====================================================== -->
+
+        <div class="payment-details">
+
+            <div class="section-title">
+
+                <span>
+                    02
+                </span>
+
+                <div>
+
+                    <h2>
+                        بيانات التحويل
+                    </h2>
+
+                    <p>
+                        استخدم الرقم التالي لإتمام عملية التحويل.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="transfer-number">
+
+                <span>
+                    رقم التحويل
+                </span>
+
+                <strong>
+                    01123308826
+                </strong>
+
+            </div>
+
+
+            <div class="payment-note">
+
+                <strong>
+                    مهم قبل التحويل
+                </strong>
+
+                <p>
+                    قم بتحويل قيمة الطلب كاملة إلى الرقم الموضح أعلاه
+                    باستخدام طريقة الدفع التي اخترتها.
+                </p>
+
+                <p>
+                    بعد التحويل، احتفظ بصورة واضحة من إيصال الدفع
+                    لإرسالها مع بيانات الطلب.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             DELIVERY
+        ====================================================== -->
+
+        <div class="delivery-section">
+
+            <div class="section-title">
+
+                <span>
+                    03
+                </span>
+
+                <div>
+
+                    <h2>
+                        طريقة استلام الطلب
+                    </h2>
+
+                    <p>
+                        بعد تأكيد الدفع، سيتم تجهيز طلبك.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="delivery-box">
+
+
+                <div class="delivery-item">
+
+                    <span class="delivery-icon">
+                        01
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            الاشتراكات الرقمية
+                        </h3>
+
+                        <p>
+                            بعد تأكيد عملية الدفع، يتم تجهيز الاشتراك
+                            وإرسال بياناته أو طريقة تفعيله للعميل.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="delivery-item">
+
+                    <span class="delivery-icon">
+                        02
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            خدمات التصميم
+                        </h3>
+
+                        <p>
+                            بعد تأكيد الدفع والتواصل مع العميل،
+                            يتم جمع تفاصيل التصميم المطلوبة والبدء في تنفيذها.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="delivery-item">
+
+                    <span class="delivery-icon">
+                        03
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            باقي الخدمات
+                        </h3>
+
+                        <p>
+                            تختلف طريقة التنفيذ والتسليم حسب نوع الخدمة،
+                            وسيتم التواصل معك لتأكيد التفاصيل.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             CUSTOMER INFORMATION
+        ====================================================== -->
+
+        <div class="customer-section">
+
+            <div class="section-title">
+
+                <span>
+                    04
+                </span>
+
+                <div>
+
+                    <h2>
+                        بيانات العميل
+                    </h2>
+
+                    <p>
+                        اكتب بيانات التواصل الخاصة بك.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 FORM
+            ================================================== -->
+
+            <form
+                action="{{ url_for('send_order') }}"
+                method="POST"
+                class="checkout-form"
+                id="checkout-form"
+            >
+
+
+                <!-- PRODUCT -->
+
+                <input
+                    type="hidden"
+                    name="product"
+                    value="{{ product }}"
+                >
+
+
+                <!-- PRICE -->
+
+                <input
+                    type="hidden"
+                    name="price"
+                    value="{{ price }}"
+                >
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        الاسم
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="اكتب اسمك"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label>
+                        رقم الهاتف
+                    </label>
+
+                    <input
+                        type="tel"
+                        name="phone"
+                        placeholder="01xxxxxxxxx"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group full">
+
+                    <label>
+                        البريد الإلكتروني
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="example@email.com"
+                    >
+
+                </div>
+
+
+                <!-- NOTES -->
+
+                <div class="form-group full">
+
+                    <label>
+                        ملاحظات الطلب
+                    </label>
+
+                    <textarea
+                        name="notes"
+                        rows="4"
+                        placeholder="اكتب أي تفاصيل أو ملاحظات خاصة بالطلب..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- WARNING -->
+
+                <div class="payment-warning">
+
+                    <span>
+                        تنبيه
+                    </span>
+
+                    <p>
+                        لن يتم تنفيذ الطلب قبل التأكد من وصول قيمة التحويل.
+                    </p>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="confirm-order-btn"
+                >
+
+                    تأكيد الطلب
+
+                    <span>
+                        ↗
+                    </span>
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<style>
+
+/* =========================================================
+   CHECKOUT PAGE
+========================================================= */
+
+.checkout-page {
+
+    width: min(900px, 92%);
+
+    margin: 0 auto;
+
+    padding: 75px 0 100px;
+}
+
+
+.checkout-container {
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.checkout-header {
+
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+
+.checkout-label {
+
+    display: inline-block;
+
+    color: #ff0000;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+}
+
+
+.checkout-header h1 {
+
+    margin: 0;
+
+    color: #fff;
+
+    font-size: clamp(38px, 6vw, 58px);
+
+    font-weight: 700;
+}
+
+
+.checkout-header h1 span {
+
+    color: #ff0000;
+}
+
+
+.checkout-header p {
+
+    margin-top: 14px;
+
+    color: #8d8d8d;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   GENERAL BOX
+========================================================= */
+
+.order-summary,
+.payment-section,
+.payment-details,
+.delivery-section,
+.customer-section {
+
+    margin-bottom: 22px;
+
+    padding: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.015)
+        );
+
+    border: 1px solid
+        rgba(255,255,255,.10);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(15px);
+}
+
+
+/* =========================================================
+   ORDER SUMMARY
+========================================================= */
+
+.summary-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+
+.summary-label {
+
+    color: #ff0000;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+
+.summary-number {
+
+    color: #555;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+
+.product-info {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+.product-info h2 {
+
+    margin: 0;
+
+    color: #fff;
+
+    font-size: 22px;
+
+    font-weight: 800;
+}
+
+
+.product-info p {
+
+    margin: 6px 0 0;
+
+    color: #666;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+
+.product-info strong {
+
+    color: #fff;
+
+    font-size: 22px;
+
+    font-weight: 900;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.section-title {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 16px;
+
+    margin-bottom: 25px;
+}
+
+
+.section-title > span {
+
+    color: #ff0000;
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    padding-top: 4px;
+}
+
+
+.section-title h2 {
+
+    margin: 0;
+
+    color: #fff;
+
+    font-size: 19px;
+
+    font-weight: 800;
+}
+
+
+.section-title p {
+
+    margin: 5px 0 0;
+
+    color: #777;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   PAYMENT METHODS
+========================================================= */
+
+.payment-methods {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+
+.payment-card {
+
+    position: relative;
+
+    display: block;
+
+    cursor: pointer;
+}
+
+
+.payment-card input {
+
+    position: absolute;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+.payment-card-inner {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-height: 90px;
+
+    padding: 15px;
+
+    border: 1px solid
+        rgba(255,255,255,.10);
+
+    border-radius: 15px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    transition:
+        .25s ease;
+}
+
+
+.payment-card:hover .payment-card-inner {
+
+    border-color:
+        rgba(255,0,0,.35);
+
+    transform: translateY(-2px);
+}
+
+
+.payment-card input:checked
+~ .payment-card-inner {
+
+    border-color: #ff0000;
+
+    background:
+        rgba(255,0,0,.055);
+
+    box-shadow:
+        0 0 25px
+        rgba(255,0,0,.08);
+}
+
+
+.payment-logo {
+
+    width: 58px;
+
+    height: 58px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: transparent;
+}
+
+
+.payment-logo img {
+
+    max-width: 52px;
+
+    max-height: 52px;
+
+    width: auto;
+
+    height: auto;
+
+    object-fit: contain;
+
+    display: block;
+
+    background: transparent;
+}
+
+
+.payment-info {
+
+    flex: 1;
+}
+
+
+.payment-info h3 {
+
+    margin: 0;
+
+    color: #fff;
+
+    font-size: 15px;
+
+    font-weight: 800;
+}
+
+
+.payment-info p {
+
+    margin: 5px 0 0;
+
+    color: #777;
+
+    font-size: 11px;
+}
+
+
+.radio-circle {
+
+    width: 17px;
+
+    height: 17px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    border: 1px solid #555;
+
+    transition: .25s ease;
+}
+
+
+.payment-card input:checked
+~ .payment-card-inner
+.radio-circle {
+
+    border-color: #ff0000;
+
+    background: #ff0000;
+
+    box-shadow:
+        0 0 12px
+        rgba(255,0,0,.5);
+}
+
+
+/* =========================================================
+   TRANSFER NUMBER
+========================================================= */
+
+.transfer-number {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    border-radius: 14px;
+
+    background:
+        rgba(255,0,0,.045);
+
+    border: 1px solid
+        rgba(255,0,0,.18);
+}
+
+
+.transfer-number span {
+
+    color: #888;
+
+    font-size: 12px;
+}
+
+
+.transfer-number strong {
+
+    color: #fff;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 24px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   PAYMENT NOTE
+========================================================= */
+
+.payment-note {
+
+    margin-top: 16px;
+
+    padding: 17px;
+
+    border-right: 2px solid #ff0000;
+
+    background:
+        rgba(255,255,255,.025);
+}
+
+
+.payment-note strong {
+
+    display: block;
+
+    color: #ff0000;
+
+    font-size: 13px;
+
+    font-weight: 900;
+
+    margin-bottom: 8px;
+}
+
+
+.payment-note p {
+
+    margin: 5px 0;
+
+    color: #888;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   DELIVERY
+========================================================= */
+
+.delivery-box {
+
+    display: grid;
+
+    gap: 12px;
+}
+
+
+.delivery-item {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    padding: 17px;
+
+    border-radius: 13px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    border: 1px solid
+        rgba(255,255,255,.06);
+}
+
+
+.delivery-icon {
+
+    width: 35px;
+
+    height: 35px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #ff0000;
+
+    border: 1px solid
+        rgba(255,0,0,.25);
+
+    border-radius: 9px;
+
+    font-size: 9px;
+
+    font-weight: 900;
+}
+
+
+.delivery-item h3 {
+
+    margin: 0 0 5px;
+
+    color: #fff;
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+
+.delivery-item p {
+
+    margin: 0;
+
+    color: #777;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.checkout-form {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 17px;
+}
+
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.form-group.full {
+
+    grid-column: 1 / -1;
+}
+
+
+.form-group label {
+
+    color: #aaa;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+.form-group input,
+.form-group textarea {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 13px 14px;
+
+    color: #fff;
+
+    background:
+        rgba(0,0,0,.35);
+
+    border: 1px solid
+        rgba(255,255,255,.10);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    transition: .25s ease;
+}
+
+
+.form-group textarea {
+
+    resize: vertical;
+
+    min-height: 110px;
+}
+
+
+.form-group input:focus,
+.form-group textarea:focus {
+
+    border-color:
+        rgba(255,0,0,.55);
+
+    box-shadow:
+        0 0 15px
+        rgba(255,0,0,.07);
+}
+
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+
+    color: #555;
+}
+
+
+/* =========================================================
+   WARNING
+========================================================= */
+
+.payment-warning {
+
+    grid-column: 1 / -1;
+
+    padding: 15px;
+
+    border-radius: 11px;
+
+    background:
+        rgba(255,0,0,.045);
+
+    border: 1px solid
+        rgba(255,0,0,.14);
+}
+
+
+.payment-warning span {
+
+    display: block;
+
+    color: #ff0000;
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    margin-bottom: 5px;
+}
+
+
+.payment-warning p {
+
+    margin: 0;
+
+    color: #888;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   CONFIRM BUTTON
+========================================================= */
+
+.confirm-order-btn {
+
+    grid-column: 1 / -1;
+
+    border: none;
+
+    padding: 15px 20px;
+
+    border-radius: 11px;
+
+    background: #ff0000;
+
+    color: #fff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+
+.confirm-order-btn span {
+
+    margin-right: 8px;
+
+    font-size: 17px;
+}
+
+
+.confirm-order-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 25px
+        rgba(255,0,0,.35);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .checkout-page {
+
+        padding-top: 45px;
+    }
+
+
+    .payment-methods {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .checkout-form {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .form-group.full,
+    .payment-warning,
+    .confirm-order-btn {
+
+        grid-column: auto;
+    }
+
+
+    .product-info {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+
+    .order-summary,
+    .payment-section,
+    .payment-details,
+    .delivery-section,
+    .customer-section {
+
+        padding: 21px;
+    }
+
+
+    .transfer-number {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+
+    .transfer-number strong {
+
+        font-size: 21px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
